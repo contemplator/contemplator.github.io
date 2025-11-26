@@ -71,3 +71,49 @@ PS. 執行 npm run build 以及 npm run deploy 時要確保 node 版本在 12 �
 - 讀書筆記
 - Vue
 - Vite
+
+## Note
+
+### reading 'data' 遇到 undefined 錯誤
+
+```
+FATAL Something's wrong. Maybe you can find the solution here: https://hexo.io/docs/troubleshooting.html
+TypeError: Cannot read properties of undefined (reading 'data')
+at module.exports
+```
+
+因為 hexo-pwa 套件在較新版本的 Hexo 中，讀取文章資料的方式與舊版不同導致的。我已經直接修正了 serviceWorker.js 中的程式碼，讓它可以正確讀取文章列表。
+
+修改檔案：/node_modules/hexo-pwa/lib/serviceWorker.js
+找到下面內容取代掉
+
+```
+module.exports = function (locals) {
+  let config = this.config.pwa.serviceWorker;
+
+  // get precache urls
+  let precacheUrls = (config.preload && config.preload.urls) || [];
+
+  let postsCount = config.preload.posts;
+  let posts = locals.posts.sort('-date').toArray();
+
+  let post;
+  for (let i = 0; i < posts.length && postsCount > 0; i++, postsCount--) {
+    post = posts[i];
+    precacheUrls.push('/' + post.path);
+  }
+
+  let data = {
+    buildTime: Date.now(),
+    precacheUrls,
+    opts: config.opts || {},
+    routes: config.routes
+  };
+
+  return {
+    path: config.path,
+    data: compiledSWTpl(data)
+  };
+};
+
+```
