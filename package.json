@@ -2,13 +2,12 @@
   "name": "blog",
   "version": "1.1.0",
   "private": true,
-  "hint": "執行 npm run build 之前要先確保 node 版本在 12 以下（包含12）",
   "hexo": {
     "version": "6.3.0"
   },
   "scripts": {
     "new": "node ./custom-scripts/new.js",
-    "build": "hexo generate",
+    "build": "hexo clean && hexo generate",
     "predeploy": "npm run build",
     "deploy": "sh ./npm-scripts/deploy.sh",
     "deploy-github": "hexo deploy --generate",
@@ -28,10 +27,12 @@
     "hexo-generator-search": "^2.2.5",
     "hexo-generator-sitemap": "^3.0.1",
     "hexo-generator-tag": "^2.0.0",
+    "hexo-pwa": "^0.1.3",
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-less": "^0.2.0",
     "hexo-renderer-marked": "^6.0.0",
     "hexo-renderer-stylus": "^2.1.0",
-    "hexo-server": "^3.0.0"
+    "hexo-server": "^3.0.0",
+    "lodash": "^4.17.21"
   }
 }
