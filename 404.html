@@ -4,11 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>頁面已搬移至 blog.hung.services</title>
-    <link rel="canonical" href="https://blog.hung.services/" />
-    <meta http-equiv="refresh" content="0; url=https://blog.hung.services/" />
-    <script>
-      window.location.replace("https://blog.hung.services/");
-    </script>
+    <link id="canonical-link" rel="canonical" href="https://blog.hung.services/" />
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=https://blog.hung.services/" />
+    </noscript>
     <style>
       body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -26,7 +25,182 @@
   </head>
   <body>
     <h1>部落格已搬移至新站</h1>
-    <p>此舊站頁面已搬移至 blog.hung.services，正在為您導向新站首頁…</p>
-    <p>如果沒有自動跳轉，請點擊：<a href="https://blog.hung.services/">https://blog.hung.services/</a></p>
+    <p>此舊站頁面已搬移至 blog.hung.services，正在為您導向對應頁面…</p>
+    <p>
+      如果沒有自動跳轉，請點擊：<a id="redirect-link" href="https://blog.hung.services/">https://blog.hung.services/</a>
+    </p>
+    <script>
+      (function () {
+        var baseUrl = "https://blog.hung.services";
+
+        var knownCategories = {
+          "動漫": "動漫",
+          "工作筆記": "工作筆記",
+          "旅遊": "旅遊",
+          "日記": "日記",
+          "生活小技巧": "生活小技巧",
+          "程式開發": "程式開發",
+          "羽球日記": "羽球日記",
+          "讀書筆記": "讀書筆記",
+          "電影": "電影"
+        };
+
+        var knownTags = {
+          "ai": "ai",
+          "android": "android",
+          "angular": "angular",
+          "antigravity": "antigravity",
+          "blog": "blog",
+          "chrome": "chrome",
+          "command-line": "command-line",
+          "css": "css",
+          "dns": "dns",
+          "eagle": "eagle",
+          "firebase": "firebase",
+          "git": "git",
+          "godaddy": "godaddy",
+          "google-app-script": "google-app-script",
+          "google-sheet": "google-sheet",
+          "hexo": "hexo",
+          "i18n": "i18n",
+          "ionic": "ionic",
+          "javascript": "javascript",
+          "jenkins": "jenkins",
+          "json": "json",
+          "mac": "mac",
+          "markdown": "markdown",
+          "mysql": "mysql",
+          "net": "net",
+          ".net": "net",
+          "nginx": "nginx",
+          "nodejs": "nodejs",
+          "node.js": "nodejs",
+          "pm2": "pm2",
+          "postgresql": "postgresql",
+          "ssh": "ssh",
+          "ssr": "ssr",
+          "test": "test",
+          "tomcat": "tomcat",
+          "ubuntu": "ubuntu",
+          "ux": "ux",
+          "virtual-box": "virtual-box",
+          "visual-studio-code": "visual-studio-code",
+          "vpn": "vpn",
+          "vultr": "vultr",
+          "動漫": "動漫",
+          "大阪": "大阪",
+          "奈良": "奈良",
+          "彰化": "彰化",
+          "投資": "投資",
+          "旅行": "旅行",
+          "日本": "日本",
+          "杭州": "杭州",
+          "東京": "東京",
+          "沖繩": "沖繩",
+          "福岡": "福岡",
+          "結腸性潰瘍": "結腸性潰瘍",
+          "統計學": "統計學",
+          "美食": "美食",
+          "路易吉洋房": "路易吉洋房",
+          "跳脫字元": "跳脫字元",
+          "醫保": "醫保",
+          "電影": "電影"
+        };
+
+        // 舊 Hexo 分類在新站已重整為標籤或其他分類的對應表
+        var categoryOverrides = {
+          "angular": "/tags/angular",
+          "css": "/tags/css",
+          "firebase": "/tags/firebase",
+          "git": "/tags/git",
+          "hexo": "/tags/hexo",
+          "javascript": "/tags/javascript",
+          "markdown": "/tags/markdown",
+          "mysql": "/tags/mysql",
+          "nginx": "/tags/nginx",
+          "nodejs": "/tags/nodejs",
+          "osx": "/tags/mac",
+          "ubuntu": "/tags/ubuntu",
+          "visual-studio-code": "/tags/visual-studio-code",
+          "使用者體驗": "/tags/ux",
+          "web": "/categories/" + encodeURIComponent("程式開發")
+        };
+
+        // 舊 Hexo 標籤拼寫差異或改為分類的對應表
+        var tagOverrides = {
+          "angualr": "/tags/angular",
+          "chrome-devtool": "/tags/chrome",
+          "github": "/tags/git",
+          "internationalization": "/tags/i18n",
+          "多國語系": "/tags/i18n",
+          "vscode": "/tags/visual-studio-code",
+          "讀書筆記": "/categories/" + encodeURIComponent("讀書筆記")
+        };
+
+        function safeDecode(segment) {
+          try {
+            return decodeURIComponent(segment);
+          } catch (e) {
+            return segment;
+          }
+        }
+
+        function resolveTargetUrl(pathname) {
+          var cleanedPath = (pathname || "/").replace(/\/index\.html$/i, "/");
+          var segments = cleanedPath.split("/").filter(Boolean);
+
+          if (segments.length >= 2) {
+            var section = segments[0].toLowerCase();
+            var rawValue = safeDecode(segments[1]).trim();
+            var key = rawValue.toLowerCase();
+
+            if (rawValue && key !== "page") {
+              if (section === "categories") {
+                if (categoryOverrides[key]) {
+                  return baseUrl + categoryOverrides[key];
+                }
+                if (knownCategories[key]) {
+                  return baseUrl + "/categories/" + encodeURIComponent(knownCategories[key]);
+                }
+                if (knownTags[key]) {
+                  return baseUrl + "/tags/" + encodeURIComponent(knownTags[key]);
+                }
+                return baseUrl + "/?search=" + encodeURIComponent(rawValue.replace(/-/g, " "));
+              }
+
+              if (section === "tags") {
+                if (tagOverrides[key]) {
+                  return baseUrl + tagOverrides[key];
+                }
+                if (knownTags[key]) {
+                  return baseUrl + "/tags/" + encodeURIComponent(knownTags[key]);
+                }
+                if (knownCategories[key]) {
+                  return baseUrl + "/categories/" + encodeURIComponent(knownCategories[key]);
+                }
+                return baseUrl + "/?search=" + encodeURIComponent(rawValue.replace(/-/g, " "));
+              }
+            }
+          }
+
+          return baseUrl + "/";
+        }
+
+        var targetUrl = resolveTargetUrl(window.location.pathname);
+
+        var canonical = document.getElementById("canonical-link");
+        if (canonical) {
+          canonical.setAttribute("href", targetUrl);
+        }
+
+        var redirectLink = document.getElementById("redirect-link");
+        if (redirectLink) {
+          redirectLink.setAttribute("href", targetUrl);
+          redirectLink.textContent = targetUrl;
+        }
+
+        window.location.replace(targetUrl);
+      })();
+    </script>
   </body>
 </html>
